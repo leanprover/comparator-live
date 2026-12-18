@@ -44,6 +44,7 @@ exec bwrap \
      --ro-bind /nix /nix \
      --ro-bind "$LEAN_ROOT" /lean \
      --ro-bind "$GLIBC_INTERPRETER" "$LEAN_INTERPRETER" \
+     --ro-bind-data 3 /etc/passwd \
      \
      --dev /dev \
      --tmpfs /tmp \
@@ -73,4 +74,4 @@ exec bwrap \
      --cap-drop ALL \
      --chdir /project \
      \
-     "$SH" -c "$SCRIPT"
+     "$SH" -c "$SCRIPT" 3<<<"nobody:x:65534:65534:nobody:/tmp:/bin/false"

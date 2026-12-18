@@ -32,7 +32,10 @@ export const zComparatorResult = z.object({
     build_solution: zProcResult,
     export_challenge: zProcResult,
     export_solution: zProcResult,
-    compare_statements: zProcResult,
+    compare_statements: z.union([
+      z.object({ comparator: zProcResult, "con-leche": zProcResult.optional() }),
+      zProcResult.transform((comparator) => ({ comparator, "con-leche": undefined })),
+    ]),
     check_axioms: zProcResult,
     kernel_reports: z.record(z.string(), zProcResult),
   }),

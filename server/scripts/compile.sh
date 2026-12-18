@@ -45,6 +45,7 @@ exec bwrap \
      --ro-bind "$LEAN_ROOT" /lean \
      --ro-bind "$GLIBC_INTERPRETER" "$LEAN_INTERPRETER" \
      \
+     \
      --dev /dev \
      --tmpfs /tmp \
      --proc /proc \

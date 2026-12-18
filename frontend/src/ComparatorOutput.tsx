@@ -57,7 +57,20 @@ export default function ComparatorOutput({ output }: ComparatorOutputProps) {
       <ProcInform name="Solution build" procResult={parsed.report.build_solution} />
       <ProcInform name="Export challenge" procResult={parsed.report.export_challenge} />
       <ProcInform name="Export solution" procResult={parsed.report.export_solution} />
-      <ProcInform name="Compare statements" procResult={parsed.report.compare_statements} />
+      <ProcInform
+        name="Compare statements (comparator)"
+        procResult={parsed.report.compare_statements.comparator}
+      />
+      {
+        /* only report con-leche here if it's not also present as a kernel report */
+        parsed.report.compare_statements["con-leche"] &&
+          !parsed.report.kernel_reports["con-leche"] && (
+            <ProcInform
+              name="Compare statements (con-leche)"
+              procResult={parsed.report.compare_statements["con-leche"]}
+            />
+          )
+      }
       <ProcInform name="Check Axioms" procResult={parsed.report.check_axioms} />
       {[...Object.entries(parsed.report.kernel_reports)].map(([key, procResult]) => (
         <ProcResult key={key} name={key} procResult={procResult} />
